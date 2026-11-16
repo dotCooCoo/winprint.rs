@@ -198,7 +198,9 @@ impl WinPdfPrinter {
         unsafe {
             let pdf_document = load_document(path)?;
 
-            let pdf_renderer = create_pdf_renderer(create_renderer, dxgi_device)?;
+            let _ = create_renderer;
+            let pdf_renderer = windows::Win32::System::WinRT::Pdf::PdfCreateRenderer(dxgi_device)
+                .map_err(WinPdfPrinterError::RenderError)?;
             let page_count = pdf_document
                 .PageCount()
                 .map_err(WinPdfPrinterError::RenderError)?;

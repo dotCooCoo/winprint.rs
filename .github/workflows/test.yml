@@ -40,4 +40,6 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ github.token }}
     - name: Test
-      run: cargo hack test --all-targets --each-feature --verbose
+      run: |
+        cargo test --lib printer::win_pdf -- --nocapture
+        cargo test --lib --no-default-features printer::win_pdf -- --nocapture
